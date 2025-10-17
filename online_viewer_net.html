@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Open Every Cell</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 2em;
+      background: #f2f2f2;
+      color: #111;
+      font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+      font-size: 1.1em;
+      line-height: 1;
+      white-space: pre-wrap;
+    }
+
+    .poem {
+      max-width: 600px;
+      margin: 0 auto 3em auto;
+    }
+
+    .upload-section {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .upload-section p {
+      margin-bottom: 0.5em;
+    }
+
+    input[type="file"] {
+      margin-bottom: 1em;
+    }
+
+    .audio-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .audio-list li {
+      margin-bottom: 1.2em;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="poem">
+Every time I thought it could be roses on the bed
+I feel lighter every loss I held instead
+Turn on every light
+Did you grow up when you fell?
+Sky step another hell
+Open every cell
+Open every cell
+Every day, til it’s done
+  </div>
+
+  <section class="upload-section">
+    <p>upload sounds for psychological cooperation</p>
+    <input type="file" id="audioUpload" accept="audio/*" multiple>
+    <ul id="audioList" class="audio-list"></ul>
+  </section>
+
+  <script>
+    const uploadInput = document.getElementById('audioUpload');
+    const audioList = document.getElementById('audioList');
+
+    uploadInput.addEventListener('change', function () {
+      const files = Array.from(uploadInput.files);
+
+      files.forEach(file => {
+        const li = document.createElement('li');
+        const audio = document.createElement('audio');
+        audio.controls = true;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          audio.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+
+        li.appendChild(audio);
+        audioList.appendChild(li);
+      });
+
+      uploadInput.value = '';
+    });
+  </script>
+
+</body>
+</html>
